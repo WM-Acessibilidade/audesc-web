@@ -15,7 +15,7 @@
    const roots={topo:elemento('div'),rodape:elemento('div')};
    for(const p of j.paginas){if(!roots[p.posicao])continue;const href=linkSeguro(p.url);if(!href)continue;const par=elemento('p'),a=elemento('a',p.nome_link);a.href=href;a.className='button-link';par.append(a);roots[p.posicao].append(par);}
    for(const [pos,id] of [['topo','paginasTopo'],['rodape','paginasRodape']]){
-    const root=$(id);root.replaceChildren(...Array.from(roots[pos].children));root.closest('nav').hidden=!root.children.length;
+    const root=$(id);root.replaceChildren(...Array.from(roots[pos].children));const area=root.closest('[data-area-paginas]')||root.closest('nav');if(area)area.hidden=!root.children.length;
    }
   }catch{/* A navegação original permanece disponível durante falhas da API. */}
  }
