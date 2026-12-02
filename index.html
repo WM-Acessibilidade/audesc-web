@@ -11,6 +11,7 @@
 <main>
 <nav class="panel" aria-labelledby="navegacaoPrincipalTitulo">
 <h2 id="navegacaoPrincipalTitulo">Navegação principal</h2>
+<div id="paginasTopo">
 <p><a class="button-link" href="ao-vivo.html">Audesc — Audiodescrição ao vivo</a></p>
 <p><a class="button-link" href="cadastrar-evento.html">Cadastrar evento acessível</a></p>
 <p><a class="button-link" href="audesc.html">Como funciona o Audesc</a></p>
@@ -18,12 +19,13 @@
 <p><a class="button-link" href="principios.html">Nossa missão, visão e valores</a></p>
 <p><a class="button-link" href="fale-conosco.html">Fale conosco</a></p>
 <p><a class="button-link" href="notificacoes.html">Receber notificações de novos eventos acessíveis</a></p>
+</div>
 </nav>
 <section class="panel"><h2>Buscar eventos</h2><div class="grid"><div><label for="busca">Campo de busca</label><input id="busca" type="search" placeholder="Digite nome, descrição ou local"></div><div><label for="paisFiltro">País</label><select id="paisFiltro"><option value="Brasil" selected>Brasil</option><option value="Angola">Angola</option><option value="Cabo Verde">Cabo Verde</option><option value="Guiné-Bissau">Guiné-Bissau</option><option value="Guiné Equatorial">Guiné Equatorial</option><option value="Moçambique">Moçambique</option><option value="Portugal">Portugal</option><option value="São Tomé e Príncipe">São Tomé e Príncipe</option><option value="Timor-Leste">Timor-Leste</option><option value="Outros">Outros</option></select></div><div><label for="ufFiltro" id="ufFiltroLabel">Unidade federativa</label><select id="ufFiltro"><option value="">Selecione</option></select></div></div><p><button type="button" id="usarLocalizacaoFiltro">Usar minha localização para encontrar eventos próximos</button></p><div id="geoStatus" class="status">Localização não utilizada.</div><div id="categoriasFiltroBox" class="filtro-expansivel"><button type="button" id="alternarCategorias" aria-expanded="false" aria-controls="categoriasFiltroPainel">Categorias, nenhuma selecionada</button><div id="categoriasFiltroPainel" class="filtro-expansivel-conteudo" hidden><fieldset><legend>Filtrar por categoria</legend><p class="small">Marque uma ou mais categorias. Nenhuma marcada exibe todas.</p><div id="categoriasFiltro" class="categorias-opcoes"></div><button type="button" id="limparCategorias">Limpar filtros de categoria</button></fieldset></div></div><div id="summary" class="status">Carregando eventos.</div></section>
 <section class="panel"><h2>Ao vivo agora</h2><ul id="listaLive" class="event-list"></ul></section>
 <section class="panel"><h2>Próximos eventos</h2><ul id="listaProximos" class="event-list"></ul></section>
 <section class="panel"><h2>Eventos anteriores</h2><ul id="listaAnteriores" class="event-list"></ul></section>
-<p><a href="meus-eventos.html">Acessar Meus Eventos</a></p>
+<nav class="panel" aria-labelledby="navegacaoRodapeTitulo"><h2 id="navegacaoRodapeTitulo">Outros acessos</h2><div id="paginasRodape"><p><a class="button-link" href="meus-eventos.html">Acessar Meus Eventos</a></p></div></nav>
 </main>
 <script src="data/paises-unidades.js"></script>
 <script src="data/paises-disponiveis.js"></script>
@@ -235,4 +237,5 @@ render=function(){
 
 aplicarEstadoInicial().then(load);
 </script>
+<script src="data/audesc-paginas.js?v=1"></script>
 </body></html>
