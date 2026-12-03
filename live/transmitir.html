@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Audesc Ao Vivo — Transmitir</title>
   <link rel="stylesheet" href="live.css">
+<style>[data-audesc-guia][hidden]{display:none!important}</style>
 </head>
 <body>
 <div style="margin:16px 16px 0 16px;">
   <div><a class="button-link secondary" href="../index.html">Voltar</a></div>
-  <div style="margin-top:12px;"><a class="button-link secondary" href="../guia-rapido-transmissor.html" target="_blank" rel="noopener noreferrer">Guia Rápido do Transmissor</a></div>
+  <div style="margin-top:12px;"><a class="button-link secondary" data-audesc-guia="guia-rapido-transmissor" hidden href="../guia-rapido-transmissor.html" target="_blank" rel="noopener noreferrer">Guia Rápido do Transmissor</a></div>
 </div>
 <header class="topbar">
   <h1>Audesc Ao Vivo</h1>
@@ -1541,5 +1542,6 @@
   }
 })();
 </script>
+<script src="../data/audesc-guias.js?v=1"></script>
 </body>
 </html>

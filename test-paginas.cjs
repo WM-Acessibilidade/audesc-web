@@ -24,3 +24,20 @@ test('Editor protege páginas funcionais; salva posição e links ocultos; falha
  $('novaPagina').onclick();assert.equal($('edicaoConteudo').hidden,false);$('nomeLink').value='Ajuda';$('titulo').value='Ajuda';$('corpo').value='Texto';$('adicionarLink').onclick();const box=$('links').firstElementChild;box.querySelector('[data-campo="nome"]').value='Contato';box.querySelector('[data-campo="url"]').value='mailto:contato@audesc.com';box.querySelector('[data-campo="visivel"]').checked=false;await $('paginaForm').onsubmit({preventDefault(){}});const posted=JSON.parse(calls.find(x=>x.opt.method==='POST').opt.body);assert.equal(posted.links_adicionais[0].visivel,false);
  fail=true;$('corpo').value='Texto que não pode ser perdido';await $('paginaForm').onsubmit({preventDefault(){}});assert.equal($('corpo').value,'Texto que não pode ser perdido');assert.match($('editorStatus').textContent,/Não foi possível salvar/);assert.equal($('campos').disabled,false);
 });
+test('Guias têm seção própria, edição e publicação; links acompanham a disponibilidade',async()=>{
+ const c=contexto('admin-paginas.html'),$=id=>c.document.getElementById(id);selects(c.document);$('paginaForm').reset=()=>{};$('paginaForm').reportValidity=()=>true;
+ const guia={id:'guia-rapido-receptor',grupo:'guias',tipo:'informativa',titulo:'Manual',nome_link:'Guia do receptor',corpo:'Texto atual',secoes:[],links_adicionais:[],exibir_inicio:false,posicao:'rodape',ordem:9,status_publicacao:'publicado',atualizado_em:'original'};
+ let enviado;c.sessionStorage={getItem:()=>JSON.stringify({token:'teste'}),setItem(){}};
+ c.fetch=async(path,opt)=>{if(opt.method==='PUT'){enviado=JSON.parse(opt.body);return {ok:true,json:async()=>({pagina:{...guia,...enviado}})};}return {ok:true,json:async()=>({paginas:[guia]})};};script(c,'audesc-paginas-admin.js');await tick();
+ assert.equal($('guiasTitulo').tagName,'H2');assert.equal($('guias').querySelectorAll('article').length,1);assert.equal($('lista').querySelectorAll('article').length,0);
+ $('guias').querySelector('button').onclick();assert.equal($('edicaoConteudo').hidden,false);assert.equal($('posicaoBox').hidden,true);assert.equal($('publicacaoBox').hidden,false);
+ $('corpo').value='Texto revisado';$('publicacao').value='oculto';await $('paginaForm').onsubmit({preventDefault(){}});assert.equal(enviado.corpo,'Texto revisado');assert.equal(enviado.status_publicacao,'oculto');
+ for(const [file,id] of [['live/transmitir.html','guia-rapido-transmissor'],['live/receber.html','guia-rapido-receptor']]){
+  const page=contexto(file),a=page.document.querySelector('[data-audesc-guia]');assert.equal(a.hidden,true);assert.equal(a.target,'_blank');
+  page.fetch=async()=>({ok:true,json:async()=>({guias:[{id,nome_link:'Manual revisado'}]})});script(page,'audesc-guias.js');await tick();await tick();assert.equal(a.hidden,false);assert.equal(a.textContent,'Manual revisado');
+  page.fetch=async()=>({ok:true,json:async()=>({guias:[]})});script(page,'audesc-guias.js');await tick();await tick();assert.equal(a.hidden,true);
+ }
+});
+test('As páginas dos guias usam o conteúdo gerenciado e preservam listas acessíveis',async()=>{
+ for(const role of ['receptor','transmissor']){const c=contexto('guia-rapido-'+role+'.html');c.fetch=async()=>({ok:true,json:async()=>({pagina:{titulo:'Guia atualizado',corpo:'Introdução',secoes:[{titulo:'Recomendações',nivel:2,corpo:'- Primeira\n- Segunda\nParágrafo.'}],links_adicionais:[]}})});script(c,'audesc-paginas.js');await tick();assert.equal(c.document.querySelector('#titulo').textContent,'Guia atualizado');assert.equal(c.document.querySelectorAll('#paginaConteudo li').length,2);}
+});

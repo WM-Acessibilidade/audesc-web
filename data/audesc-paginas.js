@@ -2,7 +2,7 @@
  'use strict';
  const API='https://audesc-events-api.onrender.com',$=id=>document.getElementById(id);
  function elemento(tag,texto){const el=document.createElement(tag);if(texto!==undefined)el.textContent=texto;return el;}
- function paragrafos(root,texto){for(const line of String(texto||'').split(/\r\n?|\n/).map(s=>s.trim()).filter(Boolean))root.append(elemento('p',line));}
+ function paragrafos(root,texto){let lista=null;for(const line of String(texto||'').split(/\r\n?|\n/).map(s=>s.trim()).filter(Boolean)){if(line.startsWith('- ')){if(!lista){lista=elemento('ul');root.append(lista);}lista.append(elemento('li',line.slice(2)));}else{lista=null;root.append(elemento('p',line));}}}
  function linkSeguro(value){try{const u=new URL(value,location.href);return ['https:','http:','mailto:','tel:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null;}catch{return null;}}
  function renderizar(p,root){
   root.replaceChildren();paragrafos(root,p.corpo);

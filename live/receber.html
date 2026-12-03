@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Audesc Ao Vivo — Receber</title>
   <link rel="stylesheet" href="live.css">
+<style>[data-audesc-guia][hidden]{display:none!important}</style>
 </head>
 <body>
 <div style="margin:16px 16px 0 16px; display:flex; gap:12px; flex-wrap:wrap;">
   <a class="button-link secondary" href="../index.html">Voltar</a>
-  <a class="button-link secondary" href="../guia-rapido-receptor.html" target="_blank" rel="noopener noreferrer">Guia Rápido do Receptor</a>
+  <a class="button-link secondary" data-audesc-guia="guia-rapido-receptor" hidden href="../guia-rapido-receptor.html" target="_blank" rel="noopener noreferrer">Guia Rápido do Receptor</a>
 </div>
 <header class="topbar">
   <h1>Audesc Ao Vivo</h1>
@@ -936,5 +937,6 @@
   }
 })();
 </script>
+<script src="../data/audesc-guias.js?v=1"></script>
 </body>
 </html>

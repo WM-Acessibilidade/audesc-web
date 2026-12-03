@@ -9,7 +9,7 @@
   let r;try{r=await fetch(API+path,{...opt,cache:'no-store',headers:{'Content-Type':'application/json','x-admin-token':token}});}catch{throw Error('Não foi possível comunicar com o servidor. Seu texto foi preservado.');}
   const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===403){token='';sessionStorage.removeItem(SESSION);$('loginPanel').hidden=false;$('adminToken').value='';status('loginStatus','Confirme sua senha para continuar.','error');}throw Error(j.error||'Não foi possível concluir a operação.');}return j;
  }
- function ocupadoAgora(v){ocupado=v;$('campos').disabled=v;$('novaPagina').disabled=v;$('atualizarLista').disabled=v;for(const b of document.querySelectorAll('#lista button,#excluidas button'))b.disabled=v;}
+ function ocupadoAgora(v){ocupado=v;$('campos').disabled=v;$('novaPagina').disabled=v;$('atualizarLista').disabled=v;for(const b of document.querySelectorAll('#lista button,#guias button,#excluidas button'))b.disabled=v;}
  function podeTrocar(){return !ocupado&&(!sujo||window.confirm('Há alterações não salvas. Deseja descartá-las?'));}
  function campo(box,label,tag,value,props={}){const e=el(tag);Object.assign(e,props);e.id='paginaCampo'+(++contador);e.value=value||'';const l=el('label',label);l.htmlFor=e.id;box.append(l,e);return e;}
  function adicionarSecao(s={titulo:'',nivel:2,corpo:''},foco=false){
@@ -25,15 +25,16 @@
   if(!podeTrocar())return;atual=p||null;contador=0;$('paginaForm').reset();$('secoes').replaceChildren();$('links').replaceChildren();
   $('nomeLink').value=p?.nome_link||'';$('titulo').value=p?.titulo||'';$('corpo').value=p?.corpo||'';$('posicao').value=p?.posicao||'topo';$('ordem').value=p?.ordem??0;$('publicacao').value=p?.status_publicacao||'rascunho';$('exibirInicio').checked=p?.exibir_inicio!==false;
   for(const s of p?.secoes||[])adicionarSecao(s);for(const l of p?.links_adicionais||[])adicionarLink(l);
+  const guia=p?.grupo==='guias';for(const id of ['posicaoBox','ordemBox','exibirInicioBox'])$(id).hidden=guia;document.querySelector('label[for=nomeLink]').textContent=guia?'Nome do link na página de acesso':'Nome do link na tela principal';
   const funcional=p?.tipo==='funcional';$('edicaoConteudo').hidden=funcional;$('edicaoConteudo').disabled=funcional;$('publicacaoBox').hidden=funcional;$('publicacao').disabled=funcional;$('funcionalAviso').hidden=!funcional;
   $('adicionarSecao').disabled=$('secoes').children.length>=40;$('adicionarLink').disabled=$('links').children.length>=30;$('editorTitulo').textContent=p?'Editar '+(funcional?'link: ':'página: ')+p.nome_link:'Criar página';$('editor').hidden=false;sujo=false;status('editorStatus','Edite os campos e use Salvar página.');$('nomeLink').focus();
  }
  function render(){
-  $('lista').replaceChildren();$('excluidas').replaceChildren();for(const p of paginas){
-   const funcional=p.tipo==='funcional',card=el('article');card.className='card';card.append(el('h3',p.nome_link),el('p',(funcional?'Página funcional. ':nomes[p.status_publicacao]+'. ')+(p.exibir_inicio?'Link no '+(p.posicao==='topo'?'topo':'rodapé')+'.':'Link oculto na tela principal.')));
+  $('guias').replaceChildren();$('lista').replaceChildren();$('excluidas').replaceChildren();for(const p of paginas){
+   const guia=p.grupo==='guias',funcional=p.tipo==='funcional',card=el('article');card.className='card';card.append(el('h3',p.nome_link),el('p',(funcional?'Página funcional. ':nomes[p.status_publicacao]+'. ')+(guia?'Guia da página de '+(p.id.endsWith('transmissor')?'transmissão.':'recepção.') :p.exibir_inicio?'Link no '+(p.posicao==='topo'?'topo':'rodapé')+'.':'Link oculto na tela principal.')));
    const b=el('button',p.excluida?'Restaurar '+p.nome_link:'Editar '+p.nome_link);b.type='button';b.onclick=()=>p.excluida?restaurar(p):editar(p);card.append(b);
    if(!p.excluida){if(p.status_publicacao==='publicado'){const a=el('a','Abrir página pública: '+p.nome_link);a.href=p.url;a.className='button secondary';card.append(a);}const d=el('button',(funcional?'Remover link: ':'Excluir página: ')+p.nome_link);d.type='button';d.className='danger';d.onclick=()=>excluir(p);card.append(d);}
-   $(p.excluida?'excluidas':'lista').append(card);
+   $(p.excluida?'excluidas':guia?'guias':'lista').append(card);
   }$('excluidasBox').hidden=!$('excluidas').children.length;if(!$('lista').children.length)$('lista').append(el('p','Nenhuma página cadastrada.'));
  }
  async function carregar(){const j=await api('/admin/paginas');paginas=j.paginas||[];render();status('listaStatus',paginas.filter(p=>!p.excluida).length+' páginas e links cadastrados.');}
