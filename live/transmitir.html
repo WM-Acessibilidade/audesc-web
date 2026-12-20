@@ -18,21 +18,23 @@
 }
 #settingsDetails .field > span:has(> input[type="checkbox"]),
 #settingsDetails fieldset.field > label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  /* Mantém texto e controle em uma linha de leitura, sem itens flex separados. */
+  display: block;
   min-height: 36px;
+  padding: 7px 0 7px 30px;
+  text-indent: -30px;
   line-height: 1.4;
   cursor: pointer;
 }
 #settingsDetails .field input[type="checkbox"],
 #settingsDetails .field input[type="radio"] {
-  flex: 0 0 20px;
+  display: inline-block;
+  vertical-align: middle;
   width: 20px;
   height: 20px;
   min-height: 0;
   padding: 0;
-  margin: 0;
+  margin: 0 6px 0 0;
   border: 0;
   border-radius: 0;
   accent-color: var(--primary);
@@ -197,22 +199,19 @@
       <div class="collapse-body">
         <label class="field" for="soundAlertEnabled">
           <span>
-            <input id="soundAlertEnabled" type="checkbox" checked>
-            Ativar alerta sonoro para mensagens recebidas
+            <input id="soundAlertEnabled" type="checkbox" checked aria-labelledby="soundAlertEnabled-label"> <span id="soundAlertEnabled-label" aria-hidden="true">Ativar alerta sonoro para mensagens recebidas</span>
           </span>
         </label>
         <button id="testSoundAlertBtn" class="ghost" type="button">Testar alerta sonoro</button>
         <label class="field" for="announceReceivedMessages">
           <span>
-            <input id="announceReceivedMessages" type="checkbox" checked>
-            Anunciar mensagens recebidas automaticamente
+            <input id="announceReceivedMessages" type="checkbox" checked aria-labelledby="announceReceivedMessages-label"> <span id="announceReceivedMessages-label" aria-hidden="true">Anunciar mensagens recebidas automaticamente</span>
           </span>
         </label>
 
         <label class="field" for="blockMessagesEnabled">
           <span>
-            <input id="blockMessagesEnabled" type="checkbox">
-            Bloquear mensagens
+            <input id="blockMessagesEnabled" type="checkbox" aria-labelledby="blockMessagesEnabled-label"> <span id="blockMessagesEnabled-label" aria-hidden="true">Bloquear mensagens</span>
           </span>
         </label>
         <p class="hint">Ao marcar esta opção, os ouvintes serão avisados da indisponibilidade do audiodescritor para interagir com mensagens no momento.</p>
@@ -221,9 +220,9 @@
         <h3>Fontes de áudio</h3>
         <fieldset class="field">
           <legend>Modo de transmissão de áudio</legend>
-          <label for="audioSourceMode-microphone"><input id="audioSourceMode-microphone" type="radio" name="audioSourceMode" value="microphone" checked> Apenas microfone</label><br>
-          <label for="audioSourceMode-computer"><input id="audioSourceMode-computer" type="radio" name="audioSourceMode" value="computer"> Apenas áudio do computador</label><br>
-          <label for="audioSourceMode-mixed"><input id="audioSourceMode-mixed" type="radio" name="audioSourceMode" value="mixed"> Microfone + áudio do computador</label>
+          <label for="audioSourceMode-microphone"><input id="audioSourceMode-microphone" type="radio" name="audioSourceMode" value="microphone" checked aria-labelledby="audioSourceMode-microphone-label"> <span id="audioSourceMode-microphone-label" aria-hidden="true">Apenas microfone</span></label><br>
+          <label for="audioSourceMode-computer"><input id="audioSourceMode-computer" type="radio" name="audioSourceMode" value="computer" aria-labelledby="audioSourceMode-computer-label"> <span id="audioSourceMode-computer-label" aria-hidden="true">Apenas áudio do computador</span></label><br>
+          <label for="audioSourceMode-mixed"><input id="audioSourceMode-mixed" type="radio" name="audioSourceMode" value="mixed" aria-labelledby="audioSourceMode-mixed-label"> <span id="audioSourceMode-mixed-label" aria-hidden="true">Microfone + áudio do computador</span></label>
         </fieldset>
 
         <label class="field" id="microphoneSelectField">
@@ -263,8 +262,7 @@
 
         <label class="field" for="monitorAudioEnabled">
           <span>
-            <input id="monitorAudioEnabled" type="checkbox">
-            Monitorar meu áudio
+            <input id="monitorAudioEnabled" type="checkbox" aria-labelledby="monitorAudioEnabled-label"> <span id="monitorAudioEnabled-label" aria-hidden="true">Monitorar meu áudio</span>
           </span>
         </label>
         <audio id="audioMonitor" hidden aria-hidden="true" playsinline></audio>
