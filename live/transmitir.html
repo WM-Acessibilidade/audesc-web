@@ -6,6 +6,92 @@
   <title>Audesc Ao Vivo — Transmitir</title>
   <link rel="stylesheet" href="live.css">
 <style>[data-audesc-guia][hidden]{display:none!important}</style>
+<style>
+
+/* Organização visual exclusiva das configurações do transmissor. */
+#settingsDetails > .collapse-body {
+  padding-top: 12px;
+}
+#settingsDetails .field {
+  gap: 6px;
+  margin: 10px 0;
+}
+#settingsDetails .field > span:has(> input[type="checkbox"]),
+#settingsDetails fieldset.field > label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+#settingsDetails .field input[type="checkbox"],
+#settingsDetails .field input[type="radio"] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  accent-color: var(--primary);
+}
+#settingsDetails fieldset.field {
+  min-width: 0;
+  padding: 6px 12px 8px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+#settingsDetails fieldset.field > legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+#settingsDetails fieldset.field > br {
+  display: none;
+}
+#settingsDetails .field input[type="range"] {
+  width: 100%;
+  min-height: 36px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#settingsDetails h3 {
+  margin: 0 0 10px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+#settingsDetails hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 18px 0 14px;
+}
+#settingsDetails .hint {
+  margin: 8px 0 12px;
+  line-height: 1.45;
+}
+#settingsDetails button {
+  max-width: 100%;
+  margin: 4px 0 6px;
+  line-height: 1.35;
+}
+#settingsDetails .status {
+  margin-top: 8px;
+}
+#settingsDetails #audioStateBox {
+  white-space: normal;
+}
+#settingsDetails #audioStateBox > p {
+  margin: 0 0 6px;
+}
+#settingsDetails #audioStateBox > p:last-child {
+  margin-bottom: 0;
+}
+</style>
 </head>
 <body>
 <div style="margin:16px 16px 0 16px;">
@@ -22,7 +108,7 @@
   <div id="receivedMessageAnnouncement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <section id="step-form" class="screen-step active">
     <section class="panel">
-      <h2>Entrar como audiodescritor(a)</h2>
+      <h2>Entrar como audiodescritor</h2>
       <div class="grid two">
         <label class="field">
           <span>Nome do evento (opcional)</span>
@@ -129,7 +215,7 @@
             Bloquear mensagens
           </span>
         </label>
-        <p class="hint">Ao marcar esta opção, os ouvintes serão avisados da indisponibilidade do audiodescritor(a) para interagir com mensagens no momento.</p>
+        <p class="hint">Ao marcar esta opção, os ouvintes serão avisados da indisponibilidade do audiodescritor para interagir com mensagens no momento.</p>
 
         <hr aria-hidden="true">
         <h3>Fontes de áudio</h3>
@@ -434,16 +520,16 @@
           await broadcastPayload({
             type: 'messages-blocked-state',
             blocked: true,
-            text: 'Audiodescritor(a) está indisponível para mensagens nesse momento.'
+            text: 'Audiodescritor está indisponível para mensagens nesse momento.'
           });
-          addMessage('Você', 'Aviso enviado aos ouvintes: Audiodescritor(a) está indisponível para mensagens nesse momento.');
+          addMessage('Você', 'Aviso enviado aos ouvintes: Audiodescritor está indisponível para mensagens nesse momento.');
         } else {
           await broadcastPayload({
             type: 'messages-blocked-state',
             blocked: false,
-            text: 'Audiodescritor(a) disponível para mensagens.'
+            text: 'Audiodescritor disponível para mensagens.'
           });
-          addMessage('Você', 'Aviso enviado aos ouvintes: Audiodescritor(a) disponível para mensagens.');
+          addMessage('Você', 'Aviso enviado aos ouvintes: Audiodescritor disponível para mensagens.');
         }
       });
     }
@@ -1231,7 +1317,7 @@
         broadcastPayload({
           type: 'messages-blocked-state',
           blocked: true,
-          text: 'Audiodescritor(a) está indisponível para mensagens nesse momento.'
+          text: 'Audiodescritor está indisponível para mensagens nesse momento.'
         }, [fromIdentity]);
         return;
       }
@@ -1288,7 +1374,7 @@
 
     if (anotherTransmitterDetected) {
       if (isAdminAccess) {
-        const assumir = window.confirm('Já existe um audiodescritor(a) ativo nesta sala. Deseja assumir a transmissão como administrador? O transmissor atual poderá ser desconectado.');
+        const assumir = window.confirm('Já existe um audiodescritor ativo nesta sala. Deseja assumir a transmissão como administrador? O transmissor atual poderá ser desconectado.');
         if (!assumir) {
           activeSession = false;
           try { room.disconnect(); } catch (e) {}
@@ -1302,7 +1388,7 @@
         activeSession = false;
         try { room.disconnect(); } catch (e) {}
         room = null;
-        C.setStatus('transmitterStatus', 'Status: já existe um audiodescritor(a) ativo nesta sala. Para assumir a transmissão, é necessário que o audiodescritor(a) atual encerre a própria transmissão.', 'warning');
+        C.setStatus('transmitterStatus', 'Status: já existe um audiodescritor ativo nesta sala. Para assumir a transmissão, é necessário que o audiodescritor atual encerre a própria transmissão.', 'warning');
         C.setStatus('diagnosticBox', 'entrada bloqueada para evitar dois transmissores na mesma sala.', 'warning');
         return;
       }
