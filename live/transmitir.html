@@ -195,21 +195,21 @@
     <details class="collapse" id="settingsDetails">
       <summary>Configurações</summary>
       <div class="collapse-body">
-        <label class="field">
+        <label class="field" for="soundAlertEnabled">
           <span>
             <input id="soundAlertEnabled" type="checkbox" checked>
             Ativar alerta sonoro para mensagens recebidas
           </span>
         </label>
         <button id="testSoundAlertBtn" class="ghost" type="button">Testar alerta sonoro</button>
-        <label class="field">
+        <label class="field" for="announceReceivedMessages">
           <span>
             <input id="announceReceivedMessages" type="checkbox" checked>
             Anunciar mensagens recebidas automaticamente
           </span>
         </label>
 
-        <label class="field">
+        <label class="field" for="blockMessagesEnabled">
           <span>
             <input id="blockMessagesEnabled" type="checkbox">
             Bloquear mensagens
@@ -221,9 +221,9 @@
         <h3>Fontes de áudio</h3>
         <fieldset class="field">
           <legend>Modo de transmissão de áudio</legend>
-          <label><input type="radio" name="audioSourceMode" value="microphone" checked> Apenas microfone</label><br>
-          <label><input type="radio" name="audioSourceMode" value="computer"> Apenas áudio do computador</label><br>
-          <label><input type="radio" name="audioSourceMode" value="mixed"> Microfone + áudio do computador</label>
+          <label for="audioSourceMode-microphone"><input id="audioSourceMode-microphone" type="radio" name="audioSourceMode" value="microphone" checked> Apenas microfone</label><br>
+          <label for="audioSourceMode-computer"><input id="audioSourceMode-computer" type="radio" name="audioSourceMode" value="computer"> Apenas áudio do computador</label><br>
+          <label for="audioSourceMode-mixed"><input id="audioSourceMode-mixed" type="radio" name="audioSourceMode" value="mixed"> Microfone + áudio do computador</label>
         </fieldset>
 
         <label class="field" id="microphoneSelectField">
@@ -261,7 +261,7 @@
           <input id="computerVolumeControl" type="range" min="0" max="200" value="100">
         </label>
 
-        <label class="field">
+        <label class="field" for="monitorAudioEnabled">
           <span>
             <input id="monitorAudioEnabled" type="checkbox">
             Monitorar meu áudio
