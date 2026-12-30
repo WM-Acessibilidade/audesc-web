@@ -151,7 +151,7 @@ function mensagemCobrancaSemAcao(ev,calculo){
  if(ev?.status_pagamento==='dispensado') return 'Não há pagamento a fazer.';
  return '';
 }
-async function carregar(){const id=new URLSearchParams(location.search).get('evento');if(!id){setMsg('Evento não informado.','error');return}const {data}=await sb.auth.getSession();const session=data?.session;if(!session||sessionAgeMinutes(session)>SESSION_MAX_MINUTES){await sb.auth.signOut();setMsg('Por segurança, acesse novamente a página Meus Eventos e solicite um novo link de validação.','error');return}try{const r=await fetch(API+'/meus-eventos/'+encodeURIComponent(id),{headers:{'Authorization':'Bearer '+session.access_token}});const data=await r.json();if(!r.ok)throw AudescErros.resposta(new Error(data.error||'Erro ao carregar evento.'), data, r.status);eventoAtual=data.evento;if(!pagamentoBloqueadoPorAgenda(eventoAtual)&&!mensagemCobrancaSemAcao(eventoAtual)){await calcularPagamento();}renderEvento(eventoAtual);setMsg(pagamentoBloqueadoPorAgenda(eventoAtual)?mensagemAgenda(eventoAtual):(mensagemCobrancaSemAcao(eventoAtual,calculoAtual)|| (window.AudescCobrancaPagamento.manual(calculoAtual)?'Confira abaixo as informações de cobrança deste evento.':'Confira os dados do evento e prossiga para o pagamento.')),'');const stripeRetorno=new URLSearchParams(location.search).get('stripe_retorno');if(stripeRetorno==='sucesso'&&eventoAtual.status_pagamento!=='pago'){history.replaceState({},document.title,'pagamento.html?evento='+encodeURIComponent(id));await acompanharConfirmacaoPagamento();return}if(stripeRetorno==='cancelado'){history.replaceState({},document.title,'pagamento.html?evento='+encodeURIComponent(id));setMsg('Pagamento cancelado. Você pode retomar o checkout.','');return}const tx=new URLSearchParams(location.search).get('_ptxn');if(tx&&!mensagemCobrancaSemAcao(eventoAtual,calculoAtual)&&!window.AudescCobrancaPagamento.manual(calculoAtual)&&!pagamentoBloqueadoPorAgenda(eventoAtual)){setMsg('Abrindo checkout do Paddle...','');await abrirCheckoutPaddle(tx);history.replaceState({},document.title,'pagamento.html?evento='+encodeURIComponent(id))}}catch(e){setMsg('Erro: '+(AudescErros.mensagem(e, 'não foi possível carregar o evento.')),'error')}}
+async function carregar(){const id=new URLSearchParams(location.search).get('evento');if(!id){setMsg('Evento não informado.','error');return}const {data}=await sb.auth.getSession();const session=data?.session;if(!session||sessionAgeMinutes(session)>SESSION_MAX_MINUTES){await sb.auth.signOut();setMsg('Por segurança, acesse novamente a página Meus Eventos e solicite um novo link de validação.','error');return}try{const r=await fetch(API+'/meus-eventos/'+encodeURIComponent(id),{headers:{'Authorization':'Bearer '+session.access_token}});const data=await r.json();if(!r.ok)throw AudescErros.resposta(new Error(data.error||'Erro ao carregar evento.'), data, r.status);eventoAtual=data.evento;if(!pagamentoBloqueadoPorAgenda(eventoAtual)&&!mensagemCobrancaSemAcao(eventoAtual)){await calcularPagamento();}renderEvento(eventoAtual);setMsg(pagamentoBloqueadoPorAgenda(eventoAtual)?mensagemAgenda(eventoAtual):(mensagemCobrancaSemAcao(eventoAtual,calculoAtual)|| (window.AudescCobrancaPagamento.manual(calculoAtual)?'Confira abaixo as informações de cobrança deste evento.':'Confira os dados do evento e prossiga para o pagamento.')),'');const asaasRetorno=new URLSearchParams(location.search).get('asaas_retorno');if(asaasRetorno){history.replaceState({},document.title,'pagamento.html?evento='+encodeURIComponent(id));if(asaasRetorno==='sucesso'&&eventoAtual.status_pagamento!=='pago'){await acompanharConfirmacaoPagamento();return}if(asaasRetorno!=='sucesso'){setMsg('Checkout encerrado. Aguarde a confirmação do Asaas antes de tentar de novo.','');return}}const stripeRetorno=new URLSearchParams(location.search).get('stripe_retorno');if(stripeRetorno==='sucesso'&&eventoAtual.status_pagamento!=='pago'){history.replaceState({},document.title,'pagamento.html?evento='+encodeURIComponent(id));await acompanharConfirmacaoPagamento();return}if(stripeRetorno==='cancelado'){history.replaceState({},document.title,'pagamento.html?evento='+encodeURIComponent(id));setMsg('Pagamento cancelado. Você pode retomar o checkout.','');return}const tx=new URLSearchParams(location.search).get('_ptxn');if(tx&&!mensagemCobrancaSemAcao(eventoAtual,calculoAtual)&&!window.AudescCobrancaPagamento.manual(calculoAtual)&&!pagamentoBloqueadoPorAgenda(eventoAtual)){setMsg('Abrindo checkout do Paddle...','');await abrirCheckoutPaddle(tx);history.replaceState({},document.title,'pagamento.html?evento='+encodeURIComponent(id))}}catch(e){setMsg('Erro: '+(AudescErros.mensagem(e, 'não foi possível carregar o evento.')),'error')}}
 function rotuloUnidadePagamento(ev){
  const locais=window.AUDESC_UNIDADES_ADMINISTRATIVAS||{};
  return locais[ev.pais]?.rotulo || 'Unidade administrativa';
@@ -195,7 +195,7 @@ function renderEvento(ev){
   <p><strong>País:</strong> ${t(ev.pais)}</p>
   <p><strong>Unidade administrativa:</strong> ${t(ev.uf)}</p>
   ${usaTransmissao?`<p><strong>Sala:</strong> ${t(ev.sala_codigo)}</p><p><strong>Senha do transmissor:</strong> ${t(ev.senha_transmissor)}</p>`:''}
-  ${!mensagemSemCobranca&&!cobrancaManual?`<p><strong>Gateway de pagamento:</strong> ${gatewayPagamento()==='mercadopago'?'Mercado Pago':gatewayPagamento()==='stripe'?'Stripe':'Paddle'}</p>`:''}
+  ${!mensagemSemCobranca&&!cobrancaManual?`<p><strong>Gateway de pagamento:</strong> ${gatewayPagamento()==='mercadopago'?'Mercado Pago':gatewayPagamento()==='stripe'?'Stripe':gatewayPagamento()==='asaas'?'Asaas':'Paddle'}</p>`:''}
   ${calculoAtual&&!cobrancaManual?`
   ${resumoPacote}
   ${detalhesValores}
@@ -238,6 +238,20 @@ async function pagar(){
  if(window.AudescCobrancaPagamento.manual(calculoAtual)){renderEvento(eventoAtual);setMsg('Confira abaixo as informações de cobrança deste evento.','');return;}
  const gateway = gatewayPagamento();
 
+ if(gateway==='asaas'){
+  if(pagamentoIniciado)return;
+  pagamentoIniciado=true;
+  setMsg('Criando pagamento seguro no Asaas...','');
+  try{
+   const r=await fetch(API+'/pagamentos/asaas/checkout',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({evento_id:eventoAtual.id,cupom:cupomAtual})});
+   const data=await r.json();
+   if(!r.ok)throw AudescErros.resposta(new Error(data.error||'Erro ao iniciar pagamento no Asaas.'),data,r.status);
+   if(data.ja_pago){eventoAtual.status_pagamento='pago';renderEvento(eventoAtual);return;}
+   const url=new URL(data.checkout_url);
+   if(url.origin!=='https://asaas.com'||url.pathname!=='/checkoutSession/show')throw Error('Link do Asaas inválido.');
+   setMsg('Redirecionando para o Asaas.','');window.location.href=url.href;return;
+  }catch(e){pagamentoIniciado=false;setMsg('Erro ao iniciar pagamento no Asaas: '+AudescErros.mensagem(e),'error');return;}
+ }
  if(gateway === 'stripe'){
   if(pagamentoIniciado)return;
   pagamentoIniciado=true;
